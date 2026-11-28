@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reel Drama</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
+header{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;background:#19191f;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;color:#ff3155}
+button{border:0;border-radius:8px;padding:10px 14px;background:#ff3155;color:white;font-weight:bold;cursor:pointer}
+.hero{padding:35px 22px;background:linear-gradient(120deg,#451329,#171722);min-height:210px}
+.hero h1{font-size:32px;margin:10px 0}
+.hero p{color:#ddd;line-height:1.5}
+section{padding:20px}
+h2{font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#202027;border-radius:12px;overflow:hidden}
+.poster{height:190px;display:flex;align-items:end;padding:12px;font-size:19px;font-weight:bold;background:linear-gradient(145deg,#79233e,#171722)}
+.poster.two{background:linear-gradient(145deg,#174d62,#171722)}
+.poster.three{background:linear-gradient(145deg,#665027,#171722)}
+.info{padding:12px}
+.info p{font-size:13px;color:#bbb;min-height:34px}
+.info button{width:100%}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
+#player{display:none;position:fixed;inset:0;background:#09090d;z-index:10;padding:25px;align-items:center;justify-content:center;text-align:center}
+#player video{width:100%;max-width:600px;max-height:65vh;background:#222}
+.close{position:absolute;top:20px;right:20px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.hero{padding:55px 8%}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">REEL DRAMA</div>
+<button onclick="toggleLanguage()" id="language">EN</button>
+</header>
+
+<div class="hero">
+<h1 id="welcome">Povești care te țin treaz!</h1>
+<p id="intro">Descoperă mini-seriale originale. Episoade scurte, povești intense și răsturnări de situație.</p>
+<button onclick="document.getElementById('series').scrollIntoView()">Descoperă serialele</button>
+</div>
+
+<section id="series">
+<h2 id="heading">Seriale populare</h2>
+<div class="grid">
+
+<div class="card">
+<div class="poster">SECRETUL DIN TRECUT</div>
+<div class="info">
+<p id="desc1">Un bărbat iese din închisoare după 15 ani. Adevărul abia începe să iasă la iveală.</p>
+<button onclick="watch(1)" id="btn1">Vezi episoadele</button>
+</div>
+</div>
+
+<div class="card">
+<div class="poster two">ULTIMA MINCIUNĂ</div>
+<div class="info">
+<p id="desc2">O familie ascunde un secret care poate schimba totul.</p>
+<button onclick="watch(2)" id="btn2">Vezi episoadele</button>
+</div>
+</div>
+
+<div class="card">
+<div class="poster three">JOCUL PUTERII</div>
+<div class="info">
+<p id="desc3">Bani, trădare și o răzbunare pregătită în tăcere.</p>
+<button onclick="watch(3)" id="btn3">Vezi episoadele</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<div id="player">
+<button class="close" onclick="closePlayer()">✕</button>
+<div>
+<h2 id="episodeTitle">Episoade</h2>
+<p id="episodeText">În curând vei putea urmări episoadele aici.</p>
+<video id="video" controls playsinline style="display:none"></video>
+</div>
+</div>
+
+<footer>REEL DRAMA © 2026</footer>
+
+<script>
+let english=false;
+function toggleLanguage(){
+english=!english;
+document.getElementById('language').innerText=english?'RO':'EN';
+document.getElementById('welcome').innerText=english?'Stories that keep you awake!':'Povești care te țin treaz!';
+document.getElementById('intro').innerText=english?'Discover original mini-series. Short episodes, intense stories and unexpected twists.':'Descoperă mini-seriale originale. Episoade scurte, povești intense și răsturnări de situație.';
+document.getElementById('heading').innerText=english?'Popular series':'Seriale populare';
+document.getElementById('desc1').innerText=english?'A man leaves prison after 15 years. The truth is just beginning to emerge.':'Un bărbat iese din închisoare după 15 ani. Adevărul abia începe să iasă la iveală.';
+document.getElementById('desc2').innerText=english?'A family hides a secret that could change everything.':'O familie ascunde un secret care poate schimba totul.';
+document.getElementById('desc3').innerText=english?'Money, betrayal and revenge planned in silence.':'Bani, trădare și o răzbunare pregătită în tăcere.';
+[1,2,3].forEach(i=>document.getElementById('btn'+i).innerText=english?'Watch episodes':'Vezi episoadele');
+}
+function watch(id){
+document.getElementById('player').style.display='flex';
+document.getElementById('episodeTitle').innerText=english?'Episodes':'Episoade';
+document.getElementById('episodeText').innerText=english?'Episodes will be available here soon.':'Aici vom adăuga episoadele video ale serialului.';
+}
+function closePlayer(){
+document.getElementById('player').style.display='none';
+document.getElementById('video').pause();
+}
+</script>
+</body>
+</html>
